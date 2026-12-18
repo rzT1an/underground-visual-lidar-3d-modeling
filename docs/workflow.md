@@ -134,4 +134,4 @@ awk 'NF>=8 && $1 ~ /^[0-9]/ {print $1, $2, $3, $4, $5, $6, $7, $8}' cave01_gt.tx
 evo_ape tum clean_gt.txt clean_poses.txt -a -p --save_plot ape_plot.png
 ```
 
-**Geometric error** was computed in CloudCompare: manual coarse alignment and ICP to the reference map, then cloud-to-cloud (MIN3D, SuperLoc) or cloud-to-mesh (HILTI) distances. GS-SDF meshes were sampled to point clouds before cloud-to-cloud comparison.
+**Geometric error** was computed in CloudCompare. For MIN3D and SuperLoc, each result was aligned to the official reference map (manual coarse alignment, then ICP) and cloud-to-cloud distances were computed; GS-SDF meshes were sampled to point clouds first. HILTI has no reference map, so FAST-LIVO2 points were compared with the GS-SDF mesh (cloud-to-mesh) as a consistency check.
