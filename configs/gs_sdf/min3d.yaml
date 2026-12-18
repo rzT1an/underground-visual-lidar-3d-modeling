@@ -1,0 +1,75 @@
+%YAML:1.0
+
+base_config: "../base.yaml"
+
+sdf_iter_step: 15000
+gs_iter_step: 30000
+
+preload: 1   # accelerate loading, but costs more memory
+llff: 1      # every 8th frame for evaluation
+
+# dataset_type
+#   Replica = 0,
+#   R3live = 1,
+#   NeuralRGBD = 2,
+#   KITTI = 3,
+#   FastLivo = 4,
+#   Oxford Spires = 5,
+#   Colmap = 6
+dataset_type: 6
+
+camera_path: "sparse/0/cameras.txt"
+color_path: "images"
+color_type: ".png"
+color_pose_path: "sparse/0/images.txt"
+color_pose_type: 4
+color_pose_w2c: 1
+
+depth_path: "depths"
+depth_pose_path: "sparse/0/depths.txt"
+depth_pose_type: 4
+depth_type: 1   # 0: image; 1: ply; 2: bin; 3: pcd
+
+sh_degree: 3
+bck_color: 0    # 0: black background
+
+frame_rate: 10
+min_range: 0.01
+max_range: 100
+
+ds_pt_num: 15000
+max_pt_num: 1200000
+
+outlier_remove: 1
+outlier_dist: 0.05
+outlier_removal_interval: 2000
+
+# scene config
+leaf_sizes: 0.2
+bce_sigma: 1.0
+
+# visualization
+vis_resolution: 0.1
+export_resolution: 0.04
+fps: 10
+
+# Visualization camera config
+camera:
+   scale: 1.0
+
+   model: 0   # 0: pinhole; 1: equidistant
+   width: 640
+   height: 480
+   fx: 552.5829011176421
+   fy: 551.6855114463461
+   cx: 319.5
+   cy: 239.5
+
+   d0: 0.0
+   d1: 0.0
+   d2: 0.0
+   d3: 0.0
+   d4: 0.0
+
+map:
+   map_size: 300

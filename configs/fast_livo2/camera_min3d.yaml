@@ -1,0 +1,16 @@
+cam_model: Pinhole
+cam_width: 640
+cam_height: 480
+scale: 1.0
+
+# Focal length and principal point (intrinsics)
+cam_fx: 503.6850530980714
+cam_fy: 502.8670688272564
+cam_cx: 312.3016567655048
+cam_cy: 205.81746244874245
+
+# Distortion (radtan -> distortion_coeffs)
+cam_d0: -0.32509249553272024
+cam_d1: 0.09179649728021963
+cam_d2: -0.0008061299772823627
+cam_d3: -0.005017834855903759

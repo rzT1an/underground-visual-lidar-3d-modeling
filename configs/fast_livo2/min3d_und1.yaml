@@ -1,0 +1,93 @@
+common:
+  img_topic: "/camera/image_raw"
+  lid_topic: "/livox/lidar"
+  imu_topic: "/livox/imu"
+  img_en: 1
+  lidar_en: 1
+  ros_driver_bug_fix: false
+
+extrin_calib:
+  # 1. LiDAR-IMU extrinsics (built-in Livox IMU, treated as coincident: T = 0, R = I)
+  extrinsic_T: [0.0, 0.0, 0.0]
+  extrinsic_R: [1, 0, 0, 
+                0, 1, 0, 
+                0, 0, 1]
+
+  # 2. Camera-LiDAR extrinsics (computed from the MIN3D calibration file)
+  Rcl: [-0.0712, -0.9955, -0.0683,
+        -0.0607,  0.0722, -0.9955,
+         0.9961, -0.0664, -0.0653]
+  Pcl: [0.2211, 0.6153, 0.0983]
+
+time_offset:
+  imu_time_offset: 0.0
+  img_time_offset: 0.0
+  exposure_time_init: 0.0
+
+preprocess:
+  point_filter_num: 1
+  filter_size_surf: 0.05 #0.1
+  lidar_type: 1
+  scan_line: 6
+  blind: 1.0
+
+vio:
+  max_iterations: 7 #5
+  outlier_threshold: 300 #500
+  img_point_cov: 300 #500
+  patch_size: 8
+  patch_pyrimid_level: 4
+  normal_en: true
+  raycast_en: false
+  inverse_composition_en: false
+  exposure_estimate_en: true
+  inv_expo_cov: 0.1
+
+imu:
+  imu_en: true
+  imu_int_frame: 30
+  acc_cov: 0.5
+  gyr_cov: 0.3
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+
+lio:
+  max_iterations: 7 #5
+  dept_err: 0.02
+  beam_err: 0.05
+  min_eigen_value: 0.0025
+  voxel_size: 0.3 #0.5
+  max_layer: 2
+  max_points_num: 80 #50
+  layer_init_num: [5, 5, 5, 5, 5]
+
+local_map:
+  map_sliding_en: false
+  half_map_size: 100
+  sliding_thresh: 8
+
+uav:
+  imu_rate_odom: false
+  gravity_align_en: false
+
+publish:
+  dense_map_en: true
+  pub_effect_point_en: false
+  pub_plane_en: false
+  pub_scan_num: 1
+  blind_rgb_points: 0.0
+
+evo:
+  seq_name: "MIN3D_und1_test"
+  pose_output_en: true
+
+pcd_save:
+  pcd_save_en: true
+  type: 0
+  colmap_output_en: false
+  filter_size_pcd: 0.05
+  interval: -1
+
+image_save:
+  img_save_en: false
+  interval: 1

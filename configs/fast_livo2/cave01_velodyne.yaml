@@ -1,0 +1,94 @@
+common:
+  img_topic: "/camera_1/image_pinhole"  
+  lid_topic: "/velodyne_points"
+  imu_topic: "/imu/data"
+  time_sync_en: true
+  img_en: 1
+  lidar_en: 1
+  ros_driver_bug_fix: false
+
+extrin_calib:
+  # extrinsic_T: [-0.080, -0.029, -0.030] 
+  # extrinsic_R: [1.0, 0.0, 0.0, 
+  #               0.0, 1.0, 0.0, 
+  #               0.0, 0.0, 1.0]
+                
+  extrinsic_T: [0.080, 0.029, 0.030] 
+  extrinsic_R: [1.0, 0.0, 0.0, 
+                0.0, 1.0, 0.0, 
+                0.0, 0.0, 1.0]
+                
+  # Rcl: [-0.042795, -0.002380,  0.999081,
+  #       -0.998803, -0.023595, -0.042840,
+  #        0.023675, -0.999719, -0.001367]
+  # Pcl: [0.114994, 0.014407, -0.047824]
+  
+  Rcl: [-0.04279531, -0.00237969,  0.99908103,
+        -0.99880330, -0.02359508, -0.04283961,
+         0.02367534, -0.99971877, -0.00136708]
+         
+  # Pcl: translation of rgb_camera_to_imu minus translation of laser_to_imu
+  # [0.19499356 - 0.080, 0.04340662 - 0.029, -0.01782382 - 0.030]
+  Pcl: [0.11499356, 0.01440662, -0.04782382]  
+  
+
+time_offset:
+  imu_time_offset: 0.0
+  img_time_offset: 0.0
+  exposure_time_init: 0.0
+
+preprocess:
+  point_filter_num: 1
+  filter_size_surf: 0.2
+  lidar_type: 2     
+  scan_line: 16      
+  blind: 0.2      
+
+vio:
+  max_iterations: 5
+  outlier_threshold: 500     
+  img_point_cov: 100        
+  patch_size: 8
+  patch_pyrimid_level: 4
+  normal_en: true
+  raycast_en: false
+  inverse_composition_en: false
+  exposure_estimate_en: true
+  inv_expo_cov: 0.1
+
+imu:
+  imu_en: true
+  imu_int_frame: 30
+  acc_cov: 0.1
+  gyr_cov: 0.1
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+
+lio:
+  max_iterations: 5
+  dept_err: 0.02
+  beam_err: 0.05
+  min_eigen_value: 0.0025
+  voxel_size: 0.4          
+  max_layer: 2
+  max_points_num: 50
+  layer_init_num: [5, 5, 5, 5, 5]
+
+local_map:  
+  map_sliding_en: false
+  half_map_size: 100
+  sliding_thresh: 8
+
+publish:
+  dense_map_en: true         
+  pub_effect_point_en: false 
+  pub_plane_en: false
+  pub_scan_num: 1
+  blind_rgb_points: 0.0
+
+pcd_save:
+  pcd_save_en: true
+  type: 0 
+  filter_size_pcd: 0.1      
+  interval: -1 
+  # colmap_output_en: true
