@@ -38,7 +38,7 @@ Underground spaces are hard to map: low light, weak texture, repetitive structur
 ## Pipeline
 
 <p align="center">
-  <img src="figures/pipeline.png" width="88%" alt="Pipeline: data preparation, FAST-LIVO2, geometry branch, rendering branch with GS-SDF, joint comparison">
+  <img src="figures/pipeline.png" width="100%" alt="Pipeline: three input datasets are adapted for FAST-LIVO2, whose trajectory and point cloud map are evaluated directly; its output is also converted to COLMAP format, optionally filtered for degraded frames, and reconstructed with GS-SDF into a mesh and novel-view renderings; both methods are compared on trajectory, geometry, rendering quality and runtime.">
 </p>
 
 <details>
